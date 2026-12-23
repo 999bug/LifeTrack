@@ -18,7 +18,7 @@
 | ✅ | Task 5：仓储与领域边界 | ViewModel 构造参数收窄；feature 主代码不再直接导入 `core.database.*` | 本架构分支 |
 | ✅ | Task 6：记录类型注册表 | 类型元数据、字段规格、图标、颜色和敏感等级均有完整性测试 | 本架构分支 |
 | ✅ | Task 7：历史 Keyset 分页 | 固定 100 条/页，`(occurredAtEpochMillis, id)` 游标；同毫秒与跨日期有仪器测试 | 本架构分支 |
-| ✅ | Task 8：测试与 CI 门禁 | ViewModel、Compose、DAO 分页测试；nightly 仪器测试与失败报告上传 | 本架构分支 |
+| ✅ | Task 8：测试与 CI 门禁 | ViewModel、Compose、DAO 分页测试；仪器测试手动 `workflow_dispatch` 或 PR 标签 `run-instrumented` 触发（原 nightly 定时已于 2026-12-23 取消），失败时上传报告 | 本架构分支 |
 | ✅ | Task 9：构建与导航收尾 | version catalog、类型安全导航完成；全量导航与返回栈验证随发布前测试执行 | 本架构分支 |
 | 🟡 | baseline profile 真机生成 | 当前仅连接 x86_64 模拟器，无法按要求在 arm 设备生成 | 保留为硬件验收项，不用模拟器结果代替 |
 | 🟡 | B3 TalkBack 实机朗读复核 | 需要真机 + 读屏 | 首页 → 历史 → 统计 → 设置逐页复核 |

@@ -87,7 +87,7 @@
 **Interfaces:** Produces ViewModel Flow 测试、Compose 主路径测试和稳定的设备测试触发。
 
 - [x] 加入可用的协程测试依赖，补 `TodaySource` / ViewModel / 页面测试。
-- [x] 仪器测试至少 nightly 或 release 前强制执行。
+- [x] 仪器测试由手动 `workflow_dispatch` 或 PR 标签 `run-instrumented` 触发（原 nightly 定时已于 2026-12-23 取消）。
 - [x] 失败时上传报告。
 
 ### Task 9: 构建与导航收尾

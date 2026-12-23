@@ -1,25 +1,57 @@
-# 生活记（LifeTrack）Android 工程骨架
+<div align="center">
+  <img src="docs/assets/readme/hero.svg" alt="LifeTrack · 生活记 — Local-first 的个人生活与身体状态记录" width="100%" />
+  <br /><br />
 
-> 最新已发布：0.7.3（2026-11-19，versionCode 26）· 稳定历史记录分页 · 文档核对日期：2026-11-19 · 许可证：MIT
+  <a href="https://github.com/999bug/LifeTrack/releases/tag/v0.7.3"><img alt="release v0.7.3" src="https://img.shields.io/badge/release-0.7.3-34d399?style=flat-square"></a>
+  <a href="https://developer.android.com/about/versions/oreo"><img alt="Android 8.0+ API 26" src="https://img.shields.io/badge/Android-8.0%2B%20%28API%2026%29-3DDC84?style=flat-square&logo=android&logoColor=white"></a>
+  <a href="https://kotlinlang.org/"><img alt="Kotlin 2.4.21" src="https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?style=flat-square&logo=kotlin&logoColor=white"></a>
+  <a href="https://developer.android.com/jetpack/compose"><img alt="Jetpack Compose" src="https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.09.00-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white"></a>
+  <a href="https://m3.material.io/"><img alt="Material 3" src="https://img.shields.io/badge/Material-3-7C4DFF?style=flat-square&logo=materialdesign&logoColor=white"></a>
+  <a href="https://developer.android.com/jetpack/androidx/releases/room"><img alt="Room 2.8.5" src="https://img.shields.io/badge/Room-2.8.5-34A853?style=flat-square"></a>
+  <a href="https://www.zetetic.net/sqlcipher/"><img alt="SQLCipher 4.20.0" src="https://img.shields.io/badge/SQLCipher-4.20.0-0f766e?style=flat-square"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square"></a>
+  <a href="#-隐私与安全"><img alt="Local-first" src="https://img.shields.io/badge/Local--first-offline-14b8a6?style=flat-square"></a>
+</div>
 
-「生活记」是一个 Local First 的个人生活与身体状态记录 App。当前实现排便、饮水、咖啡、茶、运动、亲密关系、月经七类事件：排便走专用 `poop_detail` 表，其余六类走通用 `event_detail` 表；数据层按「通用事件 + 可选详情」组织，新增类型只需注册类型与字段规格，不必再升 Room 版本。亲密关系与月经为高敏感模块，**默认停用**，需在「设置 → 记录项目」主动开启；月经另提供一个隐藏底导的经期子应用（日历选日 + 逐行填写）。
+<br />
 
-## 下载安装
+<p align="center">
+  <strong>把身体与生活状态留在本机，而不是留在云端。</strong><br />
+  七类记录 · 整库加密 · 加密备份 · 无账号与云同步
+</p>
 
-权威发布：https://github.com/999bug/LifeTrack/releases
-国内分发镜像（应用内「检查更新」使用）：https://gitee.com/saul999/LifeTrack/releases
+生活记（LifeTrack）是一个使用 Kotlin + Jetpack Compose 编写的 Local First Android 应用，把排便、饮水、咖啡、茶、运动、亲密关系、月经七类日常事件收进同一套时间线。数据只写进本机加密数据库，不登录、不云同步、不上传记录。亲密关系与月经属于高敏感模块，**默认停用**，需要在「设置 → 记录项目」中主动开启。
 
-- 每个 Release 附 `LifeTrack-<版本名>-release.apk` 与同名 `.sha256` 校验文件；两端是同一份 CI 产物，签名一致。
-- 正式签名包，Android 8.0（API 26）及以上可直接安装；系统可能要求允许「安装未知应用」。
-- 最新已发布版本 `0.7.3`（versionCode 26，2026-11-19）；校验示例：`Get-FileHash .\LifeTrack-0.7.3-release.apk -Algorithm SHA256`。
-- 应用内检查更新以 Gitee 为唯一分发源：只有 APK 与 `.sha256` 两份附件都同步完成、且下载地址预检通过后才提示「可下载」。同步窗口期内只显示「安装包同步中」并按 30s → 1m → 2m → 5m 自动退避重试，不会误报可更新，也不会回退到 GitHub 下载（避免国内用户去下境外包）。Gitee 完全不可用时仅用 GitHub 提供版本信息，需手动前往发布页。
-- **发版无需手填版本号**：在 Actions 手动触发 `Release APK`，CI 从最高 tag 自动推 patch+1、从 gradle 推 `versionCode+1`，构建成功后把版本改动提交回 `main`、打 tag 并同步 Gitee。想跳小版本时才在 `version` 输入框手填（如 `v0.7.0`）。详见 [发布与签名指南](docs/release-guide.md) §2。
+> 当前版本 **0.7.3**（versionCode 26，2026-11-19）。本 README 描述 `main` 分支的当前状态；已发布 APK 的功能可能落后于下文，以下载到的 Release 说明为准。
 
-> 本 README 描述 `main` 分支的当前状态；已发布 APK 的功能可能落后于下文「当前已实现」列表，以下载到的 Release 说明为准。已发布的 0.7.3 把历史记录改为固定页大小、基于时间和 ID 的游标分页；此前 0.7.2 已修正咖啡模块旧名称。
+## ✨ 项目亮点
 
-Release 包用固定 keystore 签名，后续版本可覆盖安装。本项目 `allowBackup="false"`，应用内提供 JSON 备份导出 / 恢复（设置页「数据与备份」，默认折叠）；**升级时不要卸载旧版本**——卸载会永久丢失本地记录。发版与密钥管理见 [发布与签名指南](docs/release-guide.md)。
+- 🔒 **Local-first**：记录只写进应用私有目录的 SQLCipher 加密库，没有账号系统、云同步或数据上传接口。
+- 🧩 **七类记录**：排便、饮水、咖啡、茶、运动、亲密关系、月经；采用「通用事件 + 可选详情」模型，新增类型只需注册类型与字段规格，不必再升 Room 版本。
+- 🛡️ **整库加密**：SQLCipher 4.20.0 + Android Keystore 管理数据库口令；0.6.0 起首次启动会把存量明文库原地加密迁移，保留记录与 WAL 中未落盘的数据。
+- 🧳 **加密备份**：默认导出 v3（PBKDF2-HMAC-SHA256 210,000 次 + AES-256-GCM），支持更换备份口令；仍可读取 v1 / v2 明文旧备份。
+- 📊 **统计与月历**：周 / 月 / 年三档、类型筛选、时段分布、形态分布、月历按天查看；所有聚合从记录派生，不额外维护计数。
+- 🙈 **敏感模块默认关闭**：亲密关系与月经需手动启用；不记录伴侣姓名或身份信息，列表与详情做读屏收敛。
+- 🔐 **应用锁**：可选切后台立即 / 1 分钟 / 5 分钟后验证，使用系统指纹或锁屏密码，应用不保存任何生物识别信息。
+- 📴 **离线优先的更新检查**：`INTERNET` 权限只用于查询 Gitee Releases 与下载本应用 APK，不携带任何用户数据或遥测。
 
-## 当前已实现
+## 🧭 功能地图
+
+| 模块 | 能力 |
+| --- | --- |
+| **今天** | 快速打卡；按已启用模块展示入口与今日次数；今日时间线；整行点开只读详情；编辑与删除。 |
+| **历史** | 固定 100 条/页、按 `(发生时间, ID)` 游标分页；日期范围筛选；月历视图；点日期从底部弹出当天全部记录。 |
+| **统计** | 周 / 月 / 年切换与翻页；按类型筛选；总次数与环比、日均、单日最高、最长连续、常见 2 小时时段；24 小时分布与排便形态分布。 |
+| **记录类型** | 排便、饮水、咖啡、茶、运动、亲密关系、月经；排便有独立详情表，其余类型共用通用详情表。 |
+| **设置** | 记录项目启用 / 排序、外观三档、安全与应用锁、数据与备份、更新日志、开源许可、应用更新。 |
+| **备份与恢复** | 单个 JSON 文件，通过系统文件选择器（SAF）导出 / 恢复；默认 v3 加密，可选 v2 明文；恢复前全量校验，单事务替换。 |
+| **应用锁** | 默认关闭；立即 / 1 分钟 / 5 分钟；API 30+ 走 BiometricPrompt，API 26–29 走系统凭据页；不读取或存储生物特征。 |
+| **检查更新** | 应用内以 Gitee 为唯一下载源；APK 与 `.sha256` 都同步完成才提示可下载；同步窗口按 30s → 1m → 2m → 5m 退避重试。 |
+
+<details>
+<summary><strong>完整功能清单（当前已实现）</strong></summary>
+
+> 以下条目保留各模块交付时的表述；当前 Room 已是 v4，默认导出为 v3 加密备份（正文仍是 v2 JSON）。早期条目中的「Room 仍 version 2 / 3」「备份仍 schemaVersion 2」是当时的交付状态。
 
 - Android 原生工程：Kotlin + Jetpack Compose + Material 3。
 - 四个底部入口：今天、历史、统计、设置。
@@ -44,7 +76,67 @@ Release 包用固定 keystore 签名，后续版本可覆盖安装。本项目 `
 - UTC 时间戳 + IANA zoneId + 发生时 localDate；本地日期映射有单元测试。
 - 为应用内「检查更新」与安装，申请了 `INTERNET` 与 `REQUEST_INSTALL_PACKAGES` 权限；该网络能力**仅**用于查询 Gitee Releases 最新版本、预检并下载本应用 APK 及其 `.sha256`（Gitee 完全不可用时只向 GitHub 查询版本信息，不下载），不发送任何用户数据、设备标识或遥测。应用锁另申请普通权限 `USE_BIOMETRIC`，只用于调用系统指纹 / 锁屏密码验证，不读取或保存生物特征数据。显式关闭 Auto Backup，并同时提供旧版备份规则和 Android 12+ 数据提取规则。
 
-## 版本基线（固定版本，不使用动态版本）
+</details>
+
+## 🔒 隐私与安全
+
+- **数据只在本地**：业务数据库位于应用私有目录，使用 **SQLCipher 4.20.0 整库加密**；数据库口令由 Android Keystore 保护，不绑定生物识别，避免指纹 / 锁屏方式变化导致密钥失效、数据不可读。
+- **没有云端与遥测**：没有账号系统、云同步、上传接口或遥测；C9 隐私审查确认全仓日志不含记录内容 / 口令 / 密钥，未接入崩溃上报 SDK，不读写剪贴板，不创建通知。
+- **`INTERNET` 只有一个用途**：应用内「检查更新」——HTTPS GET Gitee Releases、对 APK 直链发 HEAD 预检、下载 APK 与 `.sha256`；Gitee 完全不可用时仅向 `api.github.com` 查询版本信息。请求不携带用户数据、设备标识、Cookie 或遥测。
+- **备份默认加密**：v3 使用 `PBKDF2WithHmacSHA256`（210,000 次迭代）派生 256 位密钥，`AES-256-GCM` 加密正文；算法、迭代次数、随机盐（16 B）、随机 IV（12 B）与导出时间全部纳入 AAD。口令不落盘、不进日志，**遗失后无法恢复**。明文导出需通过红色风险二次确认。
+- **系统备份关闭**：`android:allowBackup="false"`，同时提供 `fullBackupContent` 与 Android 12+ `dataExtractionRules`，把 `database` / `sharedpref` / `file` / `external` / `root` 五个域在云备份与设备迁移两条链路都排除。
+- **高敏感模块默认停用**：亲密关系与月经需在「设置 → 记录项目」主动启用；不记录伴侣姓名或身份信息，列表与详情做读屏收敛。**截屏 / 录屏 / 最近任务预览不做限制**，是否分享由使用者自行判断，请注意截图外泄风险。
+- **卸载会丢数据**：没有 Google / 厂商自动备份兜底；卸载、清除应用数据或丢失手机都可能让未导出的记录永久消失。换机唯一可靠路径是「导出加密备份 → 新设备安装 → 输入口令恢复」。**升级时不要卸载旧版本**。
+- **仍待真机验证**：厂商 ROM 的系统备份、设备迁移与换机行为（C8 / B8）尚未走查，不要依赖系统迁移保管数据。
+
+> 完整的安全边界、备份兼容矩阵与逐项评审状态见 [安全加固设计前确认单](docs/security-hardening-confirmation.md) 与下方向下展开的「完整存储、备份与安全边界」。
+
+<details>
+<summary><strong>完整存储、备份与安全边界</strong></summary>
+
+### 本地存储、自动备份和主动导出边界
+
+- 业务数据库位于应用私有目录，不提供数据上传接口；`INTERNET` 权限仅用于应用内「检查更新」向 `gitee.com` 查询 Gitee Releases 最新版本、对 APK 直链发 HEAD 预检、下载 APK 与 `.sha256`（仅 Gitee 源；Gitee 完全不可用时只向 `api.github.com` 查询版本信息），不发起任何其它网络请求、不上传数据。设置页的「查看发布页」是用户主动点击后调起浏览器，不是应用自身发起的请求。
+- `android:allowBackup="false"`，同时提供 `fullBackupContent` 与 Android 12+ `dataExtractionRules`，将数据库、偏好设置、文件和根目录排除在云备份及设备迁移之外。不同厂商设备仍应实机验证系统迁移行为。
+- 自动备份关闭意味着用户不能依靠 Google/厂商备份恢复数据。卸载应用、清除应用数据或丢失手机，都可能导致未主动导出的数据永久丢失。
+- **已实现主动导出 / 恢复**：设置页 → 数据与备份（默认折叠），通过 Storage Access Framework 由用户选择保存位置。文件含 `schemaVersion`、类型表与全部记录（含详情）；恢复时校验应用标识、版本号、事件条数、ID 唯一性、时区、本地日期与字段范围，任一不通过即整体拒绝，替换在单个 Room 事务内完成。
+- **默认导出加密备份（v3）**：`PBKDF2WithHmacSHA256`（210000 次迭代）派生 256 位密钥，`AES-256-GCM` 加密正文；算法、迭代次数、随机盐（16 B）、随机 IV（12 B）与导出时间都纳入 AAD，改动任何头部字段或密文都会导致解密失败。口令不落盘、不进日志，**遗失后无法恢复**；设置页导出时输入两次，恢复时输一次，并按长度与字符种类提示「偏弱 / 可用 / 较强」。连续输错会触发等待（2s → 4s → 8s → 16s → 30s），冷却期间按钮置灰。
+- **明文导出需二次确认**：明文文件不加密，能读到文件的人就能查看全部记录，导出前会给红色风险提示。需要与 0.5.0 及更早版本互通时才建议使用。
+- **更换备份口令**：设置页选一份 v3 加密备份，输入当前口令与新口令，应用会用新口令重新加密（换新的盐与 IV），自检能解回后才通过 SAF 另存为 `...-rekeyed.json`；**原文件不删不改**，确认新文件能恢复后再自行删除。明文备份没有口令可换，会被明确拒绝。
+- **版本兼容性（0.5.0 及更早）**：`main` 分支已接入 SQLCipher 4.20.0 整库加密，并已随 0.6.0（versionCode 6，2026-11-10）发布；0.5.0 及更早版本仍是明文库。升级时首次启动自动把明文 Room v2 库原地加密搬迁，保留 `user_version`、WAL 中未落盘的数据与全部记录，升级不卸载不丢数据；从 Room v1 直接跳过来的用户会自动补跑 `MIGRATION_1_2`。0.6.0 起仍可恢复 v1 / v2 明文备份，但**默认导出的 v3 加密备份无法被 0.5.0 打开**：需要与旧版互通时请显式选择明文导出。**加密库也无法被 0.5.0 或更早版本打开**：需要回退请先导出备份，不要卸载重装旧版。详见 [安全加固设计前确认单](docs/security-hardening-confirmation.md) §2.6 与 §2.7。
+- **A10 记录的单向兼容**：含 `intimacy` 详情的备份在 0.6.0 及更早版本会被明确拒绝导入并提示升级，不会静默丢数据；旧版备份在新版恢复时会补进一条默认停用的「亲密关系」类型。需要与旧版互通时，请先导出不含该类记录的备份。
+- **A9 记录的单向兼容**：含 `menstruation` 详情的备份在不含 A9 的旧版本会被明确拒绝导入并提示升级，不会静默丢数据；旧版备份在新版恢复时会补进一条默认停用的「月经」类型。需要与旧版互通时，请先导出不含该类记录的备份。
+
+### 安全边界（重要）
+
+数据库加密已随 **0.6.0（2026-11-10）发布**（SQLCipher 4.20.0 + Android Keystore 密钥管理）；0.5.0 及更早版本仍是明文库。导出备份默认加密，应用锁与隐私审查已完成。下列评审项除真机厂商 ROM 迁移走查（C8 / B8）外均已销项。
+
+1. ✅ 数据库静态加密（0.6.0 已发布，用户真机覆盖安装与加密库迁移已确认）。
+2. ✅ 数据加密密钥的 Keystore 管理（不绑定生物识别，避免密钥失效导致数据不可读）。
+3. ✅ 主动导出文件加密、完整性校验与口令轮换（v3，AES-256-GCM + AAD；C4–C6）。
+4. 🟡 Android 自动备份、设备迁移、卸载重装、换机恢复：`allowBackup=false` 与两份排除规则已复核，「卸载重装 + 加密备份恢复」已模拟通过；**真机厂商迁移 / ROM 差异仍待走查**（C8 / B8）。
+5. ✅ 日志、崩溃报告、剪贴板与通知内容的隐私审查（C9；截屏与最近任务预览不做限制）。
+6. 应用内「检查更新」的网络行为（HTTPS GET `gitee.com/api/v5/repos/saul999/LifeTrack/releases/latest`；对 Gitee APK 直链发 HEAD；下载 Gitee 的 APK 与 `.sha256`；Gitee 完全不可用时 HTTPS GET `api.github.com/repos/999bug/LifeTrack/releases/latest` 仅取版本信息）已评审：不携带用户数据、设备标识、Cookie 或遥测，符合 Local First 原则——用户数据仍只在本地。这是项目放开 `INTERNET` 权限的唯一场景；新增任何其它网络能力仍需回到本安全边界重新评审。
+
+**系统备份 / 迁移边界**：`allowBackup=false`，`fullBackupContent` 与 Android 12+ `dataExtractionRules` 把 `database` / `sharedpref` / `file` / `external` / `root` 五个域在「云备份」与「设备迁移」两条链路都排除。Keystore 密钥不属于应用数据，不会随备份离开设备；因此系统迁移既不会带走加密库，也不会留下「有库没钥匙」的半套数据。换机唯一可靠的路径是**导出加密备份 → 新设备安装 → 输入口令恢复**；卸载或清除数据仍会丢失未导出的记录。
+
+C8 / B8 的真机厂商 ROM 迁移走查尚未完成，在此之前不要依赖系统备份 / 换机迁移来保管数据；换机请走「导出加密备份 → 新设备安装 → 输入口令恢复」。
+
+</details>
+
+## 🧱 技术栈
+
+| 层 | 选型 |
+| --- | --- |
+| 语言 / UI | Kotlin 2.4.21 · Jetpack Compose（BOM 2026.09.00）· Material 3 |
+| 系统范围 | Android 8.0（API 26）及以上；compileSdk 37 / targetSdk 36 |
+| 数据 | Room 2.8.5（KSP 2.3.13）· SQLCipher 4.20.0 · DataStore Preferences 1.2.1 |
+| 序列化 / 导航 | kotlinx.serialization JSON 1.12.0 · Navigation Compose 2.10.2 · Lifecycle 2.11.0 |
+| 构建 | Android Gradle Plugin 9.3.1 · Gradle 9.6.1 · JDK 17（本机实测 JDK 21 亦可运行 Gradle） |
+| 备份 | v3：PBKDF2WithHmacSHA256 210,000 次 + AES-256-GCM；v1 / v2 明文备份保持可读 |
+
+<details>
+<summary><strong>固定版本基线与 AGP 9 选型说明</strong></summary>
 
 | 组件 | 工程版本 | 说明 |
 |---|---:|---|
@@ -84,110 +176,230 @@ Release 包用固定 keystore 签名，后续版本可覆盖安装。本项目 `
 
 以上版本按 2026-11-06 官方发布页核对。升级任何插件或依赖后，都应执行完整构建和真机回归，不要直接使用 `+` 动态版本。
 
-## 工程结构
+</details>
 
-```text
-LifeTrack/
-├── app/
-│   ├── build.gradle.kts
-│   └── src/
-│       ├── main/
-│       │   ├── AndroidManifest.xml
-│       │   └── java/com/example/lifetrack/
-│       │       ├── core/
-│       │       │   ├── backup/         # 备份编解码、校验与读写边界
-│       │       │   ├── database/       # Room Entity / DAO / Database / Relation
-│       │       │   ├── datastore/      # DataStore 设置
-│       │       │   ├── model/          # 时间与通用模型
-│       │       │   ├── navigation/     # Compose Navigation 根入口
-│       │       │   └── ui/             # Theme
-│       │       ├── data/repository/    # Room Repository 实现
-│       │       ├── domain/             # Draft / Repository 抽象
-│       │       └── feature/
-│       │           ├── home/
-│       │           ├── menstruation/   # 经期子应用（A9）
-│       │           ├── poop/
-│       │           ├── history/
-│       │           ├── statistics/
-│       │           └── settings/
-│       ├── test/                       # 本地单元测试
-│       └── androidTest/                # Room 集成测试
-├── gradle/wrapper/gradle-wrapper.properties
-├── settings.gradle.kts
-└── build.gradle.kts
+## 🏗️ 数据模型与架构
+
+```mermaid
+flowchart LR
+  UI["Compose UI<br/>今天 · 历史 · 统计 · 设置"] --> VM["页面级 ViewModel"]
+  VM --> REPO["Repository / 领域抽象"]
+  REPO --> DB[("Room 4 + SQLCipher<br/>life_track.db")]
+  DB --> TYPE["track_type"]
+  DB --> EV["track_event"]
+  DB --> ED["event_detail"]
+  DB --> PD["poop_detail"]
+  VM --> BK["备份编解码<br/>v1 / v2 / v3"]
+  BK --> SAF["SAF 导出 / 恢复"]
+  VM --> LOCK["应用锁<br/>Keystore / 系统验证"]
 ```
 
-首版保持单 Gradle Module，包按功能和职责划分。未来出现多团队协作或构建时间问题时，再考虑拆成独立 Gradle Module。
+| 表 | 职责 |
+| --- | --- |
+| `track_type` | 功能类型元数据；首次启动由 `ensureDefaultTypes()` 补齐内置类型，不覆盖用户设置。 |
+| `track_event` | 通用事件：UUID 主键、`typeCode`、UTC epoch millis、`localDate`、`zoneId`、备注与创建 / 更新时间。 |
+| `event_detail` | 除排便外的通用详情，与事件一对一；`payload` 为字段 JSON，合法性由 `DetailSpecRegistry` 在写入与备份解码前校验。 |
+| `poop_detail` | 排便专属详情，与事件一对一；布里斯托、排便量、费力程度、急迫感、腹部不适、排不净感、结束时间与用时（1–60 分钟）。 |
 
-## 导入和运行
+- Room 当前为 **version 4**，schema 位于 `app/schemas/com.example.lifetrack.core.database.AppDatabase/`（1–4）。
+- 迁移：`MIGRATION_1_2` 新增 `event_detail`；`MIGRATION_2_3` 补 `localDate` 索引；`MIGRATION_3_4` 给 `poop_detail` 增加结束时间与用时两个可空列。三者都不改写存量数据。
+- 备份使用独立的 `BackupRecord = 事件 + 可选 RecordDetail` 模型，与 Room 的 `@Relation` 解耦。
+- 当天次数通过 COUNT 查询得出，不冗余维护每日计数。
 
-1. 安装 Android Studio 稳定版，并安装 JDK 17、Android SDK Platform 37.0 和 Build Tools 36。
-2. 在 Android Studio 中选择 **Open**，打开包含 `settings.gradle.kts` 的项目根目录，等待 Gradle Sync。首次同步需要从 Google Maven 和 Maven Central 下载依赖。
+<details>
+<summary><strong>时区规则与 schema 迁移细节</strong></summary>
+
+保存事件时，根据事件发生时所用的 IANA ZoneId 计算 `localDate`。例如同一 UTC instant 在 `Asia/Tokyo` 与 `America/Los_Angeles` 可能属于不同本地日。展示旧记录时使用事件本身的 `zoneId`；修改事件时间时沿用该记录的 zoneId。若用户出国后想按新当地时区修改历史记录，可在之后的版本增加明确的「使用当前时区」选项。
+
+每天多次记录就是多条 `track_event`。当天次数通过 COUNT 查询得出，不冗余维护每日计数。
+
+Room 从 v1 到 v4 的迁移均只加表 / 加索引 / 加可空列，不改写存量数据。新增记录类型只需注册类型与字段规格，不必再升 Room 版本。
+
+</details>
+
+<details>
+<summary><strong>备份格式 v3 容器与版本兼容矩阵</strong></summary>
+
+**v3 容器结构**
+
+```json
+{
+  "app": "LifeTrack",
+  "schemaVersion": 3,
+  "exportedAt": "<ISO-8601>",
+  "kdf": "PBKDF2WithHmacSHA256",
+  "iterations": 210000,
+  "salt": "<Base64, 16 B>",
+  "iv": "<Base64, 12 B>",
+  "cipher": "AES-256-GCM",
+  "payload": "<Base64, 密文 + 16 B GCM tag>"
+}
+```
+
+- 正文是完整的 v2 明文 JSON：解密后直接复用现有校验链，不维护第二套 DTO；v3 只是外壳。
+- AAD 为 `app|schemaVersion|exportedAt|kdf|iterations|salt|iv|cipher`，改任何一个头部字段都会让 GCM 校验失败。
+- 判定顺序：先按 `schemaVersion == 3` 认加密容器，再要求 `payload` 非空；v3 缺 payload 属于文件损坏（`INVALID_ENVELOPE`）。
+- 不做嵌套：解密出来的正文只接受 v1 / v2，出现 v3 直接拒绝。
+- 上限：明文 ≤ 5 MiB（Base64 后约 6.8 MiB），整份文本 ≤ 8 MiB，保证本应用导出的文件本应用一定能读回。
+- 口令每次由用户输入，不落盘、不进日志；UI 要求 ≥ 8 位并二次确认。口令遗失没有后门。
+
+| 版本 | 默认导出的备份 | 能恢复的备份 |
+| --- | --- | --- |
+| 0.1.0–0.3.0 | v1 明文 | v1 |
+| 0.4.0–0.5.0 | v2 明文 | v1 / v2 |
+| 0.6.0+ | **v3 加密**，可显式选 v2 明文；支持换口令另存新文件 | v1 / v2 明文 + v3 加密 |
+
+需要与 0.5.0 及更早版本互换备份时才建议选择明文导出；加密库本身无法被旧版本打开，回退前请先导出备份。
+
+</details>
+
+## 📲 下载安装
+
+权威发布：[GitHub Releases](https://github.com/999bug/LifeTrack/releases) · 国内分发镜像：[Gitee Releases](https://gitee.com/saul999/LifeTrack/releases)
+
+- 最新已发布 **0.7.3**（versionCode 26，2026-11-19）：`LifeTrack-0.7.3-release.apk` + `LifeTrack-0.7.3-release.apk.sha256`。
+- 正式签名包，Android 8.0（API 26）及以上可直接安装；系统可能要求允许「安装未知应用」。
+- 两端附件来自同一次 CI 构建的同一个文件，签名一致，可互相替代安装；后续版本使用固定 keystore 签名，可直接覆盖升级。
+- Windows 校验示例：
+
+```powershell
+Get-FileHash .\LifeTrack-0.7.3-release.apk -Algorithm SHA256
+```
+
+把输出与 `.sha256` 文件内容比对。`sha256` 只证明下载完整，安装包身份由系统校验 APK 签名时保证。
+
+> **升级时不要卸载旧版本。** 本项目 `allowBackup="false"`，卸载或清除应用数据会永久丢失未导出的本地记录。覆盖安装不会丢数据；需要回退到 0.5.0 及更早版本时，请先导出备份——旧版本无法打开 0.6.0+ 的加密数据库，卸载重装旧版同样会丢数据。
+
+<details>
+<summary><strong>签名指纹、应用内检查更新与发版机制</strong></summary>
+
+**签名证书 SHA-256**（v0.1.0 起所有已发布包一致，可用 `apksigner verify --print-certs <apk>` 核对）：
+
+```text
+6A6CC4C13B5055E505DCF9BC2F6ACD213A6B87AC45BC7039E1252627B51459D9
+```
+
+**应用内检查更新**
+
+- 以 Gitee 为唯一应用内下载源：只有 APK 与 `.sha256` 两份附件都同步完成、且下载地址预检通过后才提示「可下载」。
+- 同步窗口期内只显示「安装包同步中」，并按 30s → 1m → 2m → 5m 自动退避重试，不会误报可更新，也不会回退到 GitHub 下载。
+- Gitee 完全不可用时仅用 GitHub 提供版本信息，需手动前往发布页。
+- 下载前后会校验状态码、Content-Type、长度、ZIP 魔数与 `.sha256` 全文摘要；这些校验不替代系统对 APK 签名的校验。
+
+**发版**
+
+- 在 Actions 手动触发 `Release APK`，CI 从最高 tag 自动推 patch+1、从 gradle 推 `versionCode+1`；构建、单测、lint、验签通过后把版本改动提交回 `main`、打 tag 并同步 Gitee。
+- 想跳小版本时才在 `version` 输入框手填（如 `v0.7.0`）。Release 说明取自 `VersionHistory.kt` 首条 `summary`，需随代码补更新日志。
+- 详细步骤、密钥准备、失败恢复与回滚见 [发布与签名指南](docs/release-guide.md)。
+
+</details>
+
+## 🚀 开发与构建
+
+### 环境要求
+
+- Android Studio 稳定版
+- JDK 17（本机实测 JDK 21 运行 Gradle 亦可）
+- Android SDK Platform 37.0 与 Build Tools 36
+- Android 8.0（API 26）或更高版本的设备 / 模拟器；仪器测试当前在 API 37 模拟器上运行
+
+### 导入与运行
+
+1. 在 Android Studio 中选择 **Open**，打开包含 `settings.gradle.kts` 的项目根目录，等待 Gradle Sync。
+2. 首次同步会从 Google Maven 和 Maven Central 下载依赖，并下载 Gradle 9.6.1。
 3. 连接 Android 8.0（API 26）或更高版本的设备，打开 USB 调试。
 4. 选择 `app` 运行配置，点击 Run。
 
-命令行构建（首次运行需要下载 Gradle 9.6.1）：
+### 命令行
 
 ```bash
 ./gradlew :app:assembleDebug
 ./gradlew :app:testDebugUnitTest
+./gradlew :app:lintDebug
 ./gradlew :app:connectedDebugAndroidTest
 ```
 
-Windows 使用 `gradlew.bat`。
+Windows 使用 `gradlew.bat`。Release 签名仅在注入 `LIFETRACK_KEYSTORE` 等环境变量时启用；本地没有密钥仍可构建 debug 包与 unsigned release 包。
 
-说明：`gradle/wrapper/` 内包含官方 `gradle-wrapper.jar`，`gradlew` 是官方脚本，不再依赖自制的下载引导脚本。本机实测（2026-11-09，Windows 11 + JDK 21）：
+<details>
+<summary><strong>本机构建实测与未验证项</strong></summary>
+
+本机实测（2026-11-09，Windows 11 + JDK 21）：
 
 - `./gradlew :app:assembleDebug` 通过，产物 `app/build/outputs/apk/debug/LifeTrack-0.6.0-debug.apk`（约 30 MB）。APK 命名规则为 `LifeTrack-<versionName>-<buildType>.apk`，由 `androidComponents.onVariants` 设置。
-- `./gradlew :app:testDebugUnitTest` 通过。2026-11-09 基线 151 项：`RecordTimeMapperTest` 3、`StatsAggregatorTest` 14、`BackupCodecTest` 14、`BackupCodecV2Test` 13、`BackupWaterDetailTest` 6、`BackupCoffeeDetailTest` 7、`BackupSportDetailTest` 5、`DetailSpecTest` 11、`PickerDateMapperTest` 5、`CalendarMonthTest` 6、`RecordDetailCodecTest` 5、`CoffeeFieldsTest` 5、`SportFieldsTest` 3、`DetailDistributionTest` 6、`ModuleOrderingTest` 5、`GitHubReleaseCheckerTest` 7、`RecordDetailPresentationTest` 11、`ReleasePayloadParserTest` 6、`ReleaseFetcherTest` 6、`ApkFileValidatorTest` 3、`PassphraseEnvelopeTest` 6、`SqliteFileHeaderTest` 4。2026-11-10 A10 实测 **29 个类 / 204 项 / 0 失败**（新增 `IntimacyFieldsTest` 4、`BackupIntimacyDetailTest` 6，`DetailSpecTest` +1、`RecordDetailPresentationTest` +2，以及 C 包新增用例）。2026-11-12 A9 实测 **336 项 / 0 失败**（新增 `MenstruationFieldsTest` 9、`PeriodMonthTest` 7、`PeriodDayFormTest` 13、`MenstrualCycleTest` 16、`PeriodFillTest` 9、`BackupMenstruationDetailTest` 12，共 66 项）。2026-11-19 架构演进后实测 **59 个测试类 / 421 项 / 0 失败**，新增 ViewModel 状态流、类型 UI 注册表与分页状态测试。
+- `./gradlew :app:testDebugUnitTest` 通过。2026-11-19 架构演进后实测 **59 个测试类 / 421 项 / 0 失败**，新增 ViewModel 状态流、类型 UI 注册表与分页状态测试。
 - `./gradlew :app:lintDebug` 通过（无 error，仅版本提示类 warning），已接入 CI 与发布流水线。
 - `./gradlew :app:connectedDebugAndroidTest` 通过，共 21 个用例（`LocalDatabaseTest` 5 + `MigrationTest` 4 + `DatabaseEncryptionTest` 4 + `DatabaseKeyStoreTest` 5 + `MainScreensComposeTest` 3）：在原有迁移、加密和过滤查询之外，新增同毫秒 Keyset 分页以及今日、历史、统计三个 Compose 主路径。
 
 未验证项：仪器测试目前只在模拟器（API 37）跑过，真机仪器测试尚未执行；真机「卸载重装丢数据」验证仍待补。真机安装、应用内检查更新、0.4.0 → 0.5.0 覆盖安装，以及 **0.5.0 → 0.6.0 加密版覆盖安装与首次启动迁移**均已由用户 2026-11-10 确认通过；模拟器上用 0.4.0 明文库（含未落盘 WAL）做的加密覆盖安装迁移也已实测通过。
 
-## 数据模型
+</details>
 
-- `track_type`：功能类型元数据，MVP 初始化 `poop`。
-- `track_event`：通用事件；UUID 主键，保存 typeCode、UTC epoch millis、localDate、zoneId、备注和创建/更新时间。
-- `poop_detail`：排便专属详情，以 eventId 一对一关联通用事件；布里斯托类型、排便量、费力程度、身体感受、结束时间（`endedAtEpochMillis`）与用时（`durationMinutes`，1–60）不进入通用表。
+## 📁 项目结构
 
-每天多次记录就是多条 `track_event`。当天次数通过 COUNT 查询得出，不冗余维护每日计数。
+```text
+LifeTrack/
+├─ app/
+│  ├─ schemas/                    # Room schema 1–4（MigrationTestHelper 使用）
+│  └─ src/
+│     ├─ main/java/com/example/lifetrack/
+│     │  ├─ core/                 # database / backup / security / datastore / model / time / ui / update
+│     │  ├─ data/repository/      # Room Repository 实现
+│     │  ├─ domain/               # Draft / Repository 抽象
+│     │  └─ feature/              # home / history / statistics / settings / record / poop /
+│     │                           # water / coffee / tea / sport / menstruation / intimacy / lock
+│     ├─ test/                    # JVM 单元测试
+│     └─ androidTest/             # Room / 加密 / Compose 仪器测试
+├─ docs/                          # 发布、安全、模块设计与验收记录
+├─ gradle/                        # version catalog 与 Wrapper
+├─ .github/workflows/             # CI、Release APK、Gitee 同步
+├─ settings.gradle.kts
+└─ build.gradle.kts
+```
 
-Room 现在是 **version 4**（`app/schemas/1.json` + `2.json` + `3.json` + `4.json`）。`MIGRATION_1_2` 新增 `event_detail` 通用详情表与索引，`MIGRATION_2_3` 补 `localDate` 索引以修范围查询全表扫，`MIGRATION_3_4` 给 `poop_detail` 补结束时间与用时两列（只加可空列、存量行为 NULL），三者均不改写存量数据；新增记录类型只需注册类型与字段规格，不必再升 Room 版本。备份快照使用独立的 `BackupRecord = 事件 + 可选 RecordDetail` 模型，与 Room 的 `@Relation` 解耦。
+首版保持单 Gradle Module，包按功能和职责划分。未来出现多团队协作或构建时间问题时，再考虑拆成独立 Gradle Module。
 
-### 时区规则
+## 📚 文档
 
-保存事件时，根据事件发生时所用的 IANA ZoneId 计算 `localDate`。例如同一 UTC instant 在 `Asia/Tokyo` 与 `America/Los_Angeles` 可能属于不同本地日。展示旧记录时使用事件本身的 `zoneId`；修改事件时间时沿用该记录的 zoneId。若用户出国后想按新当地时区修改历史记录，可在之后的版本增加明确的“使用当前时区”选项。
+| 文档 | 内容 |
+| --- | --- |
+| [发布与签名指南](docs/release-guide.md) | 签名密钥准备、版本号自动递增与 CI 提交机制、Release 出包步骤、下载校验与回滚。 |
+| [项目进度 · 剩余工作台账](docs/PROGRESS.md) | A/B/C 三包共 33 项子任务的交付物、依赖与状态。 |
+| [C 包安全加固设计前确认单](docs/security-hardening-confirmation.md) | 加密选型与构建级 POC 结论、C1–C10 逐项子任务、收益/代价/回滚与待拍板决策。 |
+| [本地验证与在线升级方案](docs/local-verification-and-upgrade.md) | 改完代码怎么在模拟器上验证、装到手机后怎么升级。 |
+| [发版流水线配方](docs/release-pipeline-recipe.md) | 供规范归纳的机器可读事实、按项目类型的移植矩阵、通用不变量与自动快照。 |
+| [统计增强包设计前确认单](docs/statistics-enhancement-confirmation.md) | 月历视图、形态分布与时段分布的口径、影响面与实施记录。 |
+| [模块扩展第二批设计前确认单](docs/module-extension-confirmation.md) | 通用编辑器壳、通用详情模型、备份 v2 兼容口径与实施记录。 |
+| [饮水模块试点设计前确认单](docs/water-module-confirmation.md) | Room v2 迁移、通用详情表、water 规格注册与验收结果。 |
+| [A7 咖啡 / 茶模块设计前确认单](docs/coffee-module-confirmation.md) | 单类型 + 枚举字段的取舍、四字段规格、跨面板口径与验收结果（v0.7 已拆成两类型，此单保留为历史设计记录）。 |
+| [饮品品种拆分与扩展确认单](docs/drink-split-confirmation.md) | v0.7 把咖啡 / 茶拆成两类型、杯型 / 温度 / 豆子 / 糖度 / 热量等字段、自定义品种与历史数据迁移。 |
+| [A8/A11/A12 + B 包收尾确认单](docs/module-remaining-confirmation.md) | 运动字段规格、统计类型筛选口径、字段校验收口、迁移测试与 CI 门禁。 |
+| [设置页重构记录](docs/settings-redesign-confirmation.md) | 信息架构、记录项目独立页、宽屏限宽与无障碍触摸目标的取舍与验收。 |
+| [设置页重构 v2 设计与原型](docs/settings-redesign-v2.md) | 按使用频率分层、数据折叠、版本沉底的设计依据、可交互原型与落地验收。 |
+| [A10 亲密关系模块设计前确认单](docs/intimacy-module-confirmation.md) | 高敏感模块的隐私等级、默认停用、三项可空字段、按类型分级遮蔽与备份兼容口径。 |
+| [A9 月经模块设计文档](docs/menstruation-module-design.md) | 经期子应用的信息架构、周期派生算法、日历置顶 + 逐行填写交互、隐私收敛与 E1/E2/E3 分期。 |
+| [A13 运动子应用设计](docs/sport-subapp-design.md) | 本周概览、三类快记、类型筛选列表与本期简报的设计。 |
 
-## 本地存储、自动备份和主动导出边界
+## 🧪 验证
 
-- 业务数据库位于应用私有目录，不提供数据上传接口；`INTERNET` 权限仅用于应用内「检查更新」向 `gitee.com` 查询 Gitee Releases 最新版本、对 APK 直链发 HEAD 预检、下载 APK 与 `.sha256`（仅 Gitee 源；Gitee 完全不可用时只向 `api.github.com` 查询版本信息），不发起任何其它网络请求、不上传数据。设置页的「查看发布页」是用户主动点击后调起浏览器，不是应用自身发起的请求。
-- `android:allowBackup="false"`，同时提供 `fullBackupContent` 与 Android 12+ `dataExtractionRules`，将数据库、偏好设置、文件和根目录排除在云备份及设备迁移之外。不同厂商设备仍应实机验证系统迁移行为。
-- 自动备份关闭意味着用户不能依靠 Google/厂商备份恢复数据。卸载应用、清除应用数据或丢失手机，都可能导致未主动导出的数据永久丢失。
-- **已实现主动导出 / 恢复**：设置页 → 数据与备份（默认折叠），通过 Storage Access Framework 由用户选择保存位置。文件含 `schemaVersion`、类型表与全部记录（含详情）；恢复时校验应用标识、版本号、事件条数、ID 唯一性、时区、本地日期与字段范围，任一不通过即整体拒绝，替换在单个 Room 事务内完成。
-- **默认导出加密备份（v3）**：`PBKDF2WithHmacSHA256`（210000 次迭代）派生 256 位密钥，`AES-256-GCM` 加密正文；算法、迭代次数、随机盐（16 B）、随机 IV（12 B）与导出时间都纳入 AAD，改动任何头部字段或密文都会导致解密失败。口令不落盘、不进日志，**遗失后无法恢复**；设置页导出时输入两次，恢复时输一次，并按长度与字符种类提示「偏弱 / 可用 / 较强」。连续输错会触发等待（2s → 4s → 8s → 16s → 30s），冷却期间按钮置灰。
-- **明文导出需二次确认**：明文文件不加密，能读到文件的人就能查看全部记录，导出前会给红色风险提示。需要与 0.5.0 及更早版本互通时才建议使用。
-- **更换备份口令**：设置页选一份 v3 加密备份，输入当前口令与新口令，应用会用新口令重新加密（换新的盐与 IV），自检能解回后才通过 SAF 另存为 `...-rekeyed.json`；**原文件不删不改**，确认新文件能恢复后再自行删除。明文备份没有口令可换，会被明确拒绝。
-- **版本兼容性（0.5.0 及更早）**：`main` 分支已接入 SQLCipher 4.20.0 整库加密，并已随 0.6.0（versionCode 6，2026-11-10）发布；0.5.0 及更早版本仍是明文库。升级时首次启动自动把明文 Room v2 库原地加密搬迁，保留 `user_version`、WAL 中未落盘的数据与全部记录，升级不卸载不丢数据；从 Room v1 直接跳过来的用户会自动补跑 `MIGRATION_1_2`。0.6.0 起仍可恢复 v1 / v2 明文备份，但**默认导出的 v3 加密备份无法被 0.5.0 打开**：需要与旧版互通时请显式选择明文导出。**加密库也无法被 0.5.0 或更早版本打开**：需要回退请先导出备份，不要卸载重装旧版。详见 [安全加固设计前确认单](docs/security-hardening-confirmation.md) §2.6 与 §2.7。
-- **A10 记录的单向兼容**：含 `intimacy` 详情的备份在 0.6.0 及更早版本会被明确拒绝导入并提示升级，不会静默丢数据；旧版备份在新版恢复时会补进一条默认停用的「亲密关系」类型。需要与旧版互通时，请先导出不含该类记录的备份。
-- **A9 记录的单向兼容**：含 `menstruation` 详情的备份在不含 A9 的旧版本会被明确拒绝导入并提示升级，不会静默丢数据；旧版备份在新版恢复时会补进一条默认停用的「月经」类型。需要与旧版互通时，请先导出不含该类记录的备份。
+```bash
+# 单元测试（JVM，421 项）
+./gradlew :app:testDebugUnitTest
 
-## 安全边界（重要）
+# 仪器测试（Room / 加密 / Compose，21 项；需要模拟器或设备）
+./gradlew :app:connectedDebugAndroidTest
 
-数据库加密已随 **0.6.0（2026-11-10）发布**（SQLCipher 4.20.0 + Android Keystore 密钥管理）；0.5.0 及更早版本仍是明文库。导出备份默认加密，应用锁与隐私审查已完成。下列评审项除真机厂商 ROM 迁移走查（C8 / B8）外均已销项。
+# 静态检查与构建
+./gradlew :app:lintDebug
+./gradlew :app:assembleDebug
+```
 
-1. ✅ 数据库静态加密（0.6.0 已发布，用户真机覆盖安装与加密库迁移已确认）。
-2. ✅ 数据加密密钥的 Keystore 管理（不绑定生物识别，避免密钥失效导致数据不可读）。
-3. ✅ 主动导出文件加密、完整性校验与口令轮换（v3，AES-256-GCM + AAD；C4–C6）。
-4. 🟡 Android 自动备份、设备迁移、卸载重装、换机恢复：`allowBackup=false` 与两份排除规则已复核，「卸载重装 + 加密备份恢复」已模拟通过；**真机厂商迁移 / ROM 差异仍待走查**（C8 / B8）。
-5. ✅ 日志、崩溃报告、剪贴板与通知内容的隐私审查（C9；截屏与最近任务预览不做限制）。
-6. 应用内「检查更新」的网络行为（HTTPS GET `gitee.com/api/v5/repos/saul999/LifeTrack/releases/latest`；对 Gitee APK 直链发 HEAD；下载 Gitee 的 APK 与 `.sha256`；Gitee 完全不可用时 HTTPS GET `api.github.com/repos/999bug/LifeTrack/releases/latest` 仅取版本信息）已评审：不携带用户数据、设备标识、Cookie 或遥测，符合 Local First 原则——用户数据仍只在本地。这是项目放开 `INTERNET` 权限的唯一场景；新增任何其它网络能力仍需回到本安全边界重新评审。
+截至 2026-11-19 的 0.7.3 发布基线：59 个 JVM 测试类 / 421 项 / 0 失败；21 项仪器测试在 API 37 模拟器通过；`lintDebug` 无 error；Debug / Release 构建通过；GitHub 与 Gitee 的 APK、`.sha256` 均已校验。真机侧已确认 0.4.0 → 0.5.0 与 0.5.0 → 0.6.0 覆盖安装及加密迁移。
 
-**系统备份 / 迁移边界**：`allowBackup=false`，`fullBackupContent` 与 Android 12+ `dataExtractionRules` 把 `database` / `sharedpref` / `file` / `external` / `root` 五个域在「云备份」与「设备迁移」两条链路都排除。Keystore 密钥不属于应用数据，不会随备份离开设备；因此系统迁移既不会带走加密库，也不会留下「有库没钥匙」的半套数据。换机唯一可靠的路径是**导出加密备份 → 新设备安装 → 输入口令恢复**；卸载或清除数据仍会丢失未导出的记录。
+仍未验证：真机仪器测试、厂商 ROM 的系统备份 / 设备迁移 / 换机恢复（C8 / B8）、真机「卸载重装丢数据」、TalkBack 实机朗读、arm 设备 baseline profile，以及国内手机网络下的应用内更新端到端下载。
 
-C8 / B8 的真机厂商 ROM 迁移走查尚未完成，在此之前不要依赖系统备份 / 换机迁移来保管数据；换机请走「导出加密备份 → 新设备安装 → 输入口令恢复」。
-
-## 当前尚未实现 / 下一阶段清单
+<details>
+<summary><strong>当前尚未实现 / 下一阶段清单</strong></summary>
 
 > 2026-11-10 更新：安全加固包（C）C1–C10 已完成并随 0.6.0 发布，仅 C8 / B8 的真机厂商 ROM 迁移走查仍为 🟡；选型结论、子任务拆解与回滚方案见 [安全加固设计前确认单](docs/security-hardening-confirmation.md)，进度见 [剩余工作子任务台账](docs/PROGRESS.md) 第 4 节。下列功能**仍未实现**。
 
@@ -196,7 +408,10 @@ C8 / B8 的真机厂商 ROM 迁移走查尚未完成，在此之前不要依赖�
 - 无障碍读屏顺序与横屏 / 平板 / 厂商 ROM 的完整回归（字体缩放 200% 已在统计页、历史页、三个编辑器与经期子应用上修复并实测，其余页面仍需逐页复核）。
 - 真机验收（安装、SAF 导出恢复、飞行模式持久化、卸载重装数据丢失验证）。
 
-## 验收建议
+</details>
+
+<details>
+<summary><strong>验收建议（完整清单）</strong></summary>
 
 - 开启飞行模式，新增多条记录，强制停止后重新打开，数据仍存在。
 - 对同一天进行多次快速打卡，次数应准确累加。
@@ -238,33 +453,16 @@ C8 / B8 的真机厂商 ROM 迁移走查尚未完成，在此之前不要依赖�
 - 点行展开流量 / 症状 / 日记并选择或输入，应即时保存且连续点选不重置滚动；强停重进后选中日的填写内容仍在；翻到未来月份点未来日期应只读、不可填写。
 - 启用「月经」且关闭应用锁时系统截屏应正常出图；明文导出二次确认文案点明包含月经记录。
 
-## 相关文档
+</details>
 
-- [本地验证与在线升级方案](docs/local-verification-and-upgrade.md)：改完代码怎么在模拟器上验证、装到手机后怎么升级。
-- [发布与签名指南](docs/release-guide.md)：签名密钥准备、版本号自动递增与 CI 提交机制、Release 出包步骤、下载校验与回滚。
-- [发版流水线配方](docs/release-pipeline-recipe.md)：供规范归纳的机器可读事实、按项目类型的移植矩阵、通用不变量与自动快照生成 / 自检方式。
-- [统计增强包设计前确认单](docs/statistics-enhancement-confirmation.md)：月历视图、形态分布与时段分布的口径、影响面与实施记录。
-- [模块扩展第二批设计前确认单](docs/module-extension-confirmation.md)：通用编辑器壳、通用详情模型、备份 v2 兼容口径与实施记录。
-- [饮水模块试点设计前确认单](docs/water-module-confirmation.md)：Room v2 迁移、通用详情表、water 规格注册与验收结果。
-- [A7 咖啡 / 茶模块设计前确认单](docs/coffee-module-confirmation.md)：单类型 + 枚举字段的取舍、四字段规格、跨面板口径与验收结果（v0.7 已拆成两类型，此单保留为历史设计记录）。
-- [饮品品种拆分与扩展确认单](docs/drink-split-confirmation.md)：v0.7 把咖啡 / 茶拆成两类型、杯型 / 温度 / 豆子 / 糖度 / 热量等字段、自定义品种与历史数据迁移的口径与验收。
-- [A8/A11/A12 + B1/B2/B4/B9/B11 收尾确认单](docs/module-remaining-confirmation.md)：运动字段规格、统计类型筛选口径、字段校验收口、迁移测试与 CI 门禁的实施记录。
-- [设置页重构记录](docs/settings-redesign-confirmation.md)：信息架构、记录项目独立页、宽屏限宽与无障碍触摸目标的取舍与验收。
-- [设置页重构 v2 设计与原型](docs/settings-redesign-v2.md)：按使用频率分层、数据折叠、版本沉底的设计依据、可交互原型与落地验收。
-- [剩余工作子任务台账](docs/PROGRESS.md)：A/B/C 三包共 33 项子任务的交付物、依赖与状态。
-- [C 包安全加固设计前确认单](docs/security-hardening-confirmation.md)：加密选型与构建级 POC 结论、C1–C10 逐项子任务、收益/代价/回滚与待拍板决策。
-- [A10 亲密关系模块设计前确认单](docs/intimacy-module-confirmation.md)：高敏感模块的隐私等级、默认停用、三项可空字段、按类型分级遮蔽与备份兼容口径。
-- [A9 月经模块设计文档](docs/menstruation-module-design.md)：经期子应用的信息架构、周期派生算法、日历置顶 + 逐行填写交互、隐私收敛与 E1/E2/E3 分期；E1 已实现。
+## 📄 License
 
-## 许可证
-
-本项目采用 [MIT License](LICENSE)。可以自由使用、修改、分发，包括商业用途，但需保留版权与许可声明。
-
-数据模型与产品设计同样开源，欢迎基于它做自己的本地优先记录工具。
-
-## 第三方许可
+[MIT](LICENSE) © 2026 999bug。可以自由使用、修改、分发，包括商业用途，但需保留版权与许可声明。数据模型与产品设计同样开源，欢迎基于它做自己的本地优先记录工具。
 
 本应用使用 **SQLCipher Community Edition**（`net.zetetic:sqlcipher-android`）实现数据库静态加密。Community Edition 采用 BSD-style 许可，要求在用户可访问的位置提供版权声明与许可全文；应用内入口为 **设置 → 更多 → 开源许可**。
+
+<details>
+<summary><strong>SQLCipher Community Edition 许可全文与第三方组件</strong></summary>
 
 ```text
 Copyright (c) 2008-2026, ZETETIC, LLC
@@ -303,3 +501,11 @@ SQLCipher 内含或依赖的开源组件：
 | Android 平台库 | Apache License 2.0（Android Open Source Project） |
 
 许可原文：<https://www.zetetic.net/sqlcipher/license/SQLCIPHER_COMMUNITY_EDITION_LICENSE.txt>
+
+</details>
+
+---
+
+<p align="center">
+  如果生活记对你有帮助，欢迎点一个 ⭐ Star。
+</p>
